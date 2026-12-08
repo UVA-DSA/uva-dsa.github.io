@@ -401,5 +401,17 @@
     "url": "https://homa-alem.github.io/papers/Alemzadeh_EWDTS_2007.pdf",
     "resolvedAt": "2026-09-06T16:13:47.194392+00:00",
     "source": "manual"
+  },
+  "sXpmLxUAAAAJ:GFxP56DSvIMC": {
+    "title": "DiscoFI: Discovering Safety-Critical Faults of Autonomous Driving Systems through Two-Phase Fault Injection",
+    "url": "https://doi.org/10.1145/3857365",
+    "resolvedAt": "2026-12-08T19:45:00.000000+00:00",
+    "source": "manual"
+  },
+  "sXpmLxUAAAAJ:_OXeSy2IsFwC": {
+    "title": "DoC: Learning to Defer or Commit for Timely, Accurate, and Stable Conversational Diagnosis Prediction",
+    "url": "https://arxiv.org/abs/2611.29003",
+    "resolvedAt": "2026-12-08T19:45:00.000000+00:00",
+    "source": "manual"
   }
 }

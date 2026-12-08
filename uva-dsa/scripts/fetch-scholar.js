@@ -39,10 +39,10 @@ async function fetchWithRetries(url, options, retries = 5) {
   throw new Error("Google Scholar returned consent/captcha repeatedly.");
 }
 
-async function fetchScholarHTML(userId) {
+async function fetchScholarHTML(userId, cstart = 0) {
   const url = `https://scholar.google.com/citations?user=${encodeURIComponent(
   userId
-  )}&hl=en&sortby=pubdate&cstart=0&pagesize=100`;
+  )}&hl=en&sortby=pubdate&cstart=${cstart}&pagesize=100`;
 
   return fetchWithRetries(
     url,
@@ -138,7 +138,7 @@ function categorize(title, venue) {
   return null;
 }
 
-function parsePublications(html, maxItems = 100) {
+function parsePublications(html, maxItems = Infinity) {
   const $ = cheerio.load(html);
   const items = [];
   let dropped = 0;
@@ -263,7 +263,14 @@ async function main() {
   }
 
   try {
-    const html = await fetchScholarHTML(userId);
+    // Scholar serves at most 100 rows per page; page through until a short page.
+    let html = "";
+    for (let cstart = 0; cstart < 1000; cstart += 100) {
+      const page = await fetchScholarHTML(userId, cstart);
+      html += page;
+      const rows = (page.match(/class="gsc_a_tr"/g) || []).length;
+      if (rows < 100) break;
+    }
     const items = applyOverrides(applyResolvedLinks(parsePublications(html)));
 
 	// group by year
