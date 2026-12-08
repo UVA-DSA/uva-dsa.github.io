@@ -4,6 +4,17 @@ import type { FC } from 'react';
 
 const newsItems = [
   {
+    title: 'Paper accepted to IEEE Transactions on Medical Robotics and Bionics (TMRB)',
+    description: 'Activity-Aware Recovery from Network Communication Loss in Teleoperated Robotic Surgery',
+    links: [
+      {
+        title: 'Recovery Project Page',
+        url: 'https://uva-dsa.github.io/Recovery/',
+      },
+    ],
+    date: 'December 8, 2026',
+  },
+  {
     title: 'MiDAS accepted to IJMRCAS',
     description: 'A multimodal data acquisition system and dataset for robot-assisted minimally invasive surgery',
     links: [
